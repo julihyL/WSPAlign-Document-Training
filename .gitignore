@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv*/
+venv/
+env/
+
+# Datasets and generated files
+data/
+datasets/
+cache/
+.cache/
+outputs/
+results/
+
+# Training artifacts
+experiments/
+checkpoints/
+checkpoint-*/
+logs/
+runs/
+wandb/
+events.out.tfevents.*
+
+# Model weights
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+token.txt
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

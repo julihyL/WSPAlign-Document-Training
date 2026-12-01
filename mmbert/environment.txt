@@ -1,0 +1,9 @@
+Python: 3.13.13 | packaged by conda-forge | (main, Apr  8 2026, 02:00:33) [GCC 14.3.0]
+Platform: Linux-6.1.0-53-amd64-x86_64-with-glibc2.36
+CUDA build: 12.6
+torch: 2.7.1
+transformers: 5.14.1
+tokenizers: 0.22.2
+numpy: 2.5.4
+sentencepiece: 0.2.2
+tensorboardX: 2.6.5
