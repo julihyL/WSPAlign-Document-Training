@@ -4,7 +4,7 @@ Training code accompanying the master's thesis:
 
 **Extending WSPAlign to Documents: Effects of Input Length and Search Strategy on Word Alignment**
 
-Huaiyue Luo, University of Zurich (UZH), 2026
+University of Zurich (UZH), 2026
 
 ## 1. Overview
 
@@ -46,6 +46,9 @@ WSPAlign-Document-Training/
 │   ├── wspalign/
 │   ├── legacy/
 │   ├── patches/
+│   ├── pseudodoc/
+│   │   ├── build_wiki_pseudodocs.py
+│   │   └── train_wiki_pseudodoc2048.sh
 │   ├── Data preparation scripts
 │   ├── Training scripts
 │   ├── requirements_mmbert.txt
@@ -130,6 +133,26 @@ The two checkpoints are referred to in the thesis as
 The training launcher supports configurable experimental parameters.
 Its default values do not necessarily correspond to every experiment
 reported in the thesis.
+
+### 4.1 Long-context Weakly Supervised Training with Pseudo-documents
+
+The thesis also reports an exploratory long-context weakly supervised
+training experiment using pseudo-documents constructed from the original
+WSPAlign Wikipedia training data. Shorter bilingual text pairs are packed
+into longer training examples with a target input budget of 2,048 tokens.
+Training continues from the mmBERT-1epoch checkpoint.
+
+The corresponding scripts are provided in `mmbert/pseudodoc/`.
+
+| File | Description |
+| --- | --- |
+| `build_wiki_pseudodocs.py` | Construction of pseudo-document training examples |
+| `train_wiki_pseudodoc2048.sh` | Launcher for continued weakly supervised training with 2,048-token inputs |
+
+These scripts are included to document the exploratory experiment reported
+in the thesis. The generated pseudo-document dataset, training logs, and
+model checkpoints are distributed separately or excluded from this source
+code release. The launcher retains its original server configuration.
 
 ## 5. Document-Level Supervised Fine-tuning
 
@@ -314,14 +337,12 @@ The following materials are not included:
 - Training logs and TensorBoard event files
 - Cached features and generated predictions
 - Virtual environments
-- Preliminary pseudo-document pre-training experiments not reported
-  in the final thesis
 
 Some scripts retain paths and configurations from the original
 training server. These paths may need to be adapted when running
 the code in a different environment.
 
-The released source files have undergone syntax checks. A complete
+The main training source files have undergone syntax checks. A complete
 end-to-end reproduction of all historical experiments using the
 reorganized repository has not been performed.
 
